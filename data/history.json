@@ -607,5 +607,31 @@
       "kind": "image",
       "env": "production"
     }
+  },
+  {
+    "date": "2026-11-28",
+    "type": "reel",
+    "platform": "facebook",
+    "pillar": "seo-checker",
+    "format": "before-after",
+    "topic": "Before-and-after title tag optimization flagged during an on-page SEO audit",
+    "headline": "Before & After: On-Page SEO Makeover",
+    "postId": "1489535853363201",
+    "url": "https://www.facebook.com/reel/1489535853363201",
+    "keywords": [
+      "website traffic checker",
+      "free website traffic checker",
+      "check website traffic"
+    ],
+    "pinterest": {
+      "id": "1115977982704065321",
+      "url": "https://www.pinterest.com/pin/1115977982704065321/",
+      "kind": "video",
+      "env": "production"
+    },
+    "instagram": {
+      "id": "18195930532409026",
+      "url": "https://www.instagram.com/reel/DgTUCX9IvrH/"
+    }
   }
 ]
