@@ -1,4 +1,4 @@
-# RapidTagsAI Social Agent (Facebook + Pinterest)
+# RapidTagsAI Social Agent (Facebook + Instagram + Pinterest)
 
 Har roz automatically Facebook Page par ek SEO / hashtag post karta hai — AI se caption, aur rapidtagsai.com ka UTM-tracked link. Ek din branded 1080×1080 image post, agle din 20 second ka animated 1080×1920 Reel (hook → 3 tip scenes → CTA).
 
@@ -88,6 +88,15 @@ Alternative local setup:
 Tokens: Pinterest rotates the refresh token on every refresh (~60-day life). The agent stores the newest one AES-256-GCM encrypted in `data/pinterest-token.enc` (key = `PINTEREST_TOKEN_KEY`) and commits it, so daily runs keep it alive. If it ever lapses (e.g. no runs for 60 days), run `npm run pinterest:auth` again and update `PINTEREST_REFRESH_TOKEN`.
 
 **Standard access request:** screen-record `npm run pinterest:auth` (browser login + consent + the API calls printed in the terminal; hide the secrets) and upload it with the request in *My apps → Upgrade*.
+
+## Instagram (after Facebook)
+
+Uses the Instagram professional account linked to the Facebook Page, with the same Page token.
+- Image days: the Facebook photo's public JPEG URL is reused for an Instagram image post. Reel days: the MP4 is sent with the resumable Reels upload.
+- Own Instagram caption (`igCaption`, "link in bio") + the post's hashtags. Failures are warnings only (`instagramError` in history).
+- Token needs `instagram_basic` and `instagram_content_publish` besides the Page permissions; the Instagram account must be Business/Creator and linked to the Page.
+- Test: **Run workflow** → `platforms = instagram`, dry run shows the linked account; with dry run off it posts to Instagram only (history untouched).
+- `INSTAGRAM_ENABLED=false` (repo Variable) turns it off; `IG_USER_ID` pins the account id.
 
 ## Customise
 

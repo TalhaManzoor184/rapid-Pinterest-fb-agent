@@ -20,6 +20,7 @@ export interface Post {
   caption: string;       // FB post body (no URL, no hashtags)
   hashtags: string[];    // without '#'
   pinTitle: string;      // Pinterest title (≤100)
+  igCaption: string;     // Instagram caption (no URL; 'link in bio')
   link: string;          // landing page for this post
   keywords: string[];    // target search keywords used
   pinDescription: string; // Pinterest description (≤500, keyword-rich, no URL)
@@ -104,6 +105,7 @@ Return JSON with exactly these keys:
   "caption": "the Facebook caption",
   "hashtags": ["3-7 highly relevant hashtags without #, no unrelated trending tags"],
   "pinTitle": "Pinterest Pin title, max 90 characters, search-friendly (what people would type into Pinterest search), not identical to headline",
+  "igCaption": "Instagram caption, 60-130 words, different wording from the Facebook caption: punchy first line, short lines with line breaks, max 4 emojis, ends with the CTA rewritten as 'Free tool — link in bio (RapidTagsAI.com)'; no URL, no hashtags",
   "pinDescription": "Pinterest description, 200-450 characters: different wording from the Facebook caption, natural keywords, what the reader will learn, ends with the CTA; no URL, no emojis, at most 3 hashtags at the end",
   "imagePrompt": "clean modern background illustration for this topic, NO text, NO logos"
 }`;
@@ -144,6 +146,7 @@ function validate(raw: any, plan: Plan, sources?: Source[]): Post {
     caption: String(raw.caption ?? '').replace(/https?:\/\/\S+/g, '').replace(/(^|\s)#[\p{L}\p{N}_]+/gu, '$1').trim(),
     hashtags: ['RapidTagsAI', ...new Set(hashtags)].slice(0, 8),
     pinTitle: clamp(raw.pinTitle || raw.headline, 100),
+    igCaption: String(raw.igCaption || raw.caption || '').replace(/https?:\/\/\S+/g, '').replace(/(^|\s)#[\p{L}\p{N}_]+/gu, '$1').trim(),
     link: plan.category.url ?? config.siteUrl,
     keywords: plan.keywords ?? [],
     pinDescription: clamp(String(raw.pinDescription || raw.subline || '').replace(/https?:\/\/\S+/g, '').trim(), 500),
@@ -196,6 +199,10 @@ export function trackedUrl(post: Post, date: string, type: PostType, source: 'fa
   return url.toString();
 }
 
+export function buildIgCaption(post: Post): string {
+  return `${post.igCaption}\n\n${post.hashtags.map(h => '#' + h).join(' ')}`.slice(0, 2200);
+}
+
 export function buildMessage(post: Post, date: string, type: PostType = 'photo'): string {
   const url = new URL(post.link || config.siteUrl);
   url.searchParams.set('utm_source', 'facebook');
@@ -215,6 +222,7 @@ const MOCK = {
   caption: "Still pasting 30 hashtags under every Reel? 🤔\n\nInstagram uses hashtags mainly to understand what your content is about. A short list of specific, relevant tags gives a clearer signal than a wall of generic ones.\n\n✅ Describe the topic, not your mood\n✅ Combine 1 broad tag with 2-4 niche tags\n✅ Rotate sets per post instead of copy-pasting\n\nHow many hashtags do you use right now?\n\nTry the free tools at RapidTagsAI.com.",
   hashtags: ['InstagramTips', 'ReelsTips', 'HashtagStrategy', 'ContentCreator'],
   pinTitle: 'Instagram Hashtag Strategy: How Many Hashtags to Use on Reels',
+  igCaption: 'Still pasting 30 hashtags? 🤔\n\nFewer, specific tags tell Instagram who your Reel is for.\n\n✅ 1 broad tag\n✅ 2-4 niche tags\n✅ Rotate sets\n\nFree tool — link in bio (RapidTagsAI.com)',
   pinDescription: 'Learn why a short set of specific hashtags works better than 30 generic ones on Instagram Reels. Use one broad tag plus a few niche tags that describe your content, and skip engagement-bait tags. Try the free tools at RapidTagsAI.com. #InstagramTips #HashtagStrategy',
   imagePrompt: 'Minimal 3D illustration of a smartphone with floating hashtag symbols, purple and blue gradient, soft lighting',
 };

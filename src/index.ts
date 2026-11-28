@@ -1,10 +1,11 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { config } from './config.js';
-import { buildMessage, generatePost, planContent, trackedUrl, type PostType } from './content.js';
+import { buildIgCaption, buildMessage, generatePost, planContent, trackedUrl, type PostType } from './content.js';
 import { renderImage, renderPinImage } from './image.js';
 import { authorizeUrl, exchangeAuthCode, hasAppCredentials, pinterestConfigured, pinterestEnv, publishPin, redirectUri, type PinResult } from './pinterest.js';
 import { renderReel, renderReelStill } from './reel.js';
-import { postPhoto, postReel } from './facebook.js';
+import { lastPhotoId, postPhoto, postReel } from './facebook.js';
+import * as ig from './instagram.js';
 import { loadHistory, saveHistory, type HistoryEntry } from './history.js';
 
 /** POST_TYPE=photo|reel forces a type; otherwise alternate with the previous successful post. */
@@ -35,17 +36,29 @@ async function main() {
   const date = new Date().toISOString().slice(0, 10);
   const authCode = process.env.PINTEREST_AUTH_CODE?.trim();
   if (authCode) return pinterestSetup(authCode);
-  // PLATFORMS=all (default) | facebook | pinterest  (pinterest-only runs are for testing and don't touch history)
+  // PLATFORMS=all (default) | facebook | pinterest | instagram  (single-platform runs other than facebook are tests and don't touch history)
   const platforms = (process.env.PLATFORMS || 'all').trim().toLowerCase();
-  const toFacebook = platforms !== 'pinterest';
-  const toPinterest = platforms !== 'facebook' && (await pinterestConfigured());
-  if (platforms !== 'facebook' && !toPinterest) {
+  const toFacebook = platforms === 'all' || platforms === 'facebook';
+  const toPinterest = (platforms === 'all' || platforms === 'pinterest') && (await pinterestConfigured());
+  const wantInstagram = (platforms === 'all' || platforms === 'instagram') && process.env.INSTAGRAM_ENABLED !== 'false';
+  if ((platforms === 'all' || platforms === 'pinterest') && !toPinterest) {
     console.log('Pinterest not configured; skipping.');
     if (hasAppCredentials()) {
       annotate('notice', 'Pinterest: connect your account',
         `Open this link, log in and click Allow:\n${authorizeUrl()}\n\nYou will land on ${redirectUri()}?code=... — run the workflow again with that code in "pinterest_code".`);
     }
   }
+  // Instagram: find the account linked to the Page (non-fatal)
+  let igAcct: ig.IgAccount | undefined, igError: string | undefined;
+  if (wantInstagram) {
+    try {
+      igAcct = await ig.igAccount();
+      if (!igAcct) igError = 'No Instagram professional account is linked to the Facebook Page (Page settings → Linked accounts → Instagram; it must be a Business or Creator account).';
+      else console.log(`Instagram account: ${igAcct.username ?? igAcct.id}`);
+    } catch (e) { igError = (e as Error).message; }
+    if (igError) annotate('warning', 'Instagram not ready', igError);
+  }
+
   const history = await loadHistory();
 
   const type = resolvePostType(history);
@@ -83,7 +96,8 @@ async function main() {
   const summary = `${type} | ${plan.category.name} | ${plan.format.name}\n` +
     `HEADLINE: ${post.headline}\nSUBLINE: ${post.subline}\nPOINTS: ${post.bullets.join(' / ')}\n\n${message}` +
     (post.sources?.length ? `\n\nSOURCES:\n${post.sources.map(s => `- ${s.title} ${s.url}`).join('\n')}` : '') +
-    `\n\nPINTEREST (${pinterestEnv()}): ${post.pinTitle}\n${post.pinDescription}\n${pinLink}`;
+    `\n\nPINTEREST (${pinterestEnv()}): ${post.pinTitle}\n${post.pinDescription}\n${pinLink}` +
+    (wantInstagram ? `\n\nINSTAGRAM (${igAcct ? '@' + (igAcct.username ?? igAcct.id) : 'not ready'}):\n${buildIgCaption(post)}` : '');
 
   if (config.dryRun) {
     console.log(`\nDRY RUN — nothing posted. Preview files are in ${config.outDir}/\n`);
@@ -118,6 +132,23 @@ async function main() {
     }
   }
 
+  // Instagram never fails the run either
+  let igPost: { id: string; url: string } | undefined;
+  if (igAcct) {
+    try {
+      const caption = buildIgCaption(post);
+      igPost = type === 'reel'
+        ? await ig.postReel(igAcct.id, media, caption)
+        : await ig.postImage(igAcct.id, toFacebook && lastPhotoId ? await ig.fbPhotoUrl(lastPhotoId) : await ig.unpublishedPhotoUrl(media), caption);
+      console.log(`Posted ${type} to Instagram: ${igPost.url}`);
+      annotate('notice', 'Published to Instagram', igPost.url);
+    } catch (e) {
+      igError = (e as Error).message;
+      console.error(`Instagram failed: ${igError}`);
+      annotate('warning', 'Instagram failed (Facebook post is unaffected)', igError);
+    }
+  }
+
   if (!toFacebook) return; // test runs don't change rotation/history
   history.push({
     date, type, platform: 'facebook', pillar: plan.category.id, format: plan.format.id,
@@ -125,6 +156,8 @@ async function main() {
     ...(post.sources?.length ? { sources: post.sources.map(s => s.url).slice(0, 3) } : {}),
     ...(pin ? { pinterest: { id: pin.id, url: pin.url, kind: pin.kind, env: pin.env } } : {}),
     ...(pinError ? { pinterestError: pinError.slice(0, 300) } : {}),
+    ...(igPost ? { instagram: igPost } : {}),
+    ...(wantInstagram && igError ? { instagramError: igError.slice(0, 300) } : {}),
   });
   await saveHistory(history);
 }

@@ -17,6 +17,8 @@ async function parse(res: Response, what: string): Promise<any> {
  * Publishes a photo post to a Facebook Page.
  * Needs a Page access token with pages_manage_posts + pages_read_engagement.
  */
+export let lastPhotoId: string | undefined;
+
 export async function postPhoto(png: Buffer, message: string): Promise<string> {
   const form = new FormData();
   form.append('source', new Blob([new Uint8Array(png)], { type: 'image/png' }), 'post.png');
@@ -25,6 +27,7 @@ export async function postPhoto(png: Buffer, message: string): Promise<string> {
   form.append('access_token', required('FB_PAGE_ACCESS_TOKEN'));
 
   const json = await parse(await fetch(graph(`${required('FB_PAGE_ID')}/photos`), { method: 'POST', body: form }), 'photo');
+  lastPhotoId = json.id;
   return json.post_id ?? json.id;
 }
 
