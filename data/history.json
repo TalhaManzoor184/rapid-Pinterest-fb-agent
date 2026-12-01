@@ -654,5 +654,26 @@
       "id": "18029268782940762",
       "url": "https://www.instagram.com/p/DgV4y-LjgE7/"
     }
+  },
+  {
+    "date": "2026-12-01",
+    "type": "reel",
+    "platform": "facebook",
+    "pillar": "tiktok-tags",
+    "format": "checklist",
+    "topic": "A 3-point hashtag checklist tailored for tech and gadget TikTok creators to match video context",
+    "headline": "Tech TikTok Hashtag Selection Checklist",
+    "postId": "1190383820137117",
+    "url": "https://www.facebook.com/reel/1190383820137117",
+    "pinterest": {
+      "id": "1115977982704246914",
+      "url": "https://www.pinterest.com/pin/1115977982704246914/",
+      "kind": "video",
+      "env": "production"
+    },
+    "instagram": {
+      "id": "18126588107077322",
+      "url": "https://www.instagram.com/reel/DgZTc49pf8n/"
+    }
   }
 ]
