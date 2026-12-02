@@ -675,5 +675,26 @@
       "id": "18126588107077322",
       "url": "https://www.instagram.com/reel/DgZTc49pf8n/"
     }
+  },
+  {
+    "date": "2026-12-02",
+    "type": "photo",
+    "platform": "facebook",
+    "pillar": "youtube-tags",
+    "format": "soft-promo",
+    "topic": "Optimizing video metadata for a coding tutorial using AI YouTube tags",
+    "headline": "Optimize Python Tutorial Metadata",
+    "postId": "651441308365152_1743092714496131",
+    "url": "https://www.facebook.com/651441308365152_1743092714496131",
+    "pinterest": {
+      "id": "1115977982704338642",
+      "url": "https://www.pinterest.com/pin/1115977982704338642/",
+      "kind": "image",
+      "env": "production"
+    },
+    "instagram": {
+      "id": "17888765955510937",
+      "url": "https://www.instagram.com/p/DgcpFJljRSN/"
+    }
   }
 ]
