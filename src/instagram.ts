@@ -20,7 +20,9 @@ async function parse(res: Response, what: string): Promise<any> {
   if (!res.ok || json.error) {
     const e = json.error ?? {};
     const hint = e.code === 10 || e.code === 200 || /permission/i.test(e.message ?? '')
-      ? ' — the Page token needs instagram_basic and instagram_content_publish (regenerate it with those permissions)'
+      ? (what === 'comment'
+        ? ' — the Page token needs instagram_manage_comments (regenerate it with that permission)'
+        : ' — the Page token needs instagram_basic and instagram_content_publish (regenerate it with those permissions)')
       : '';
     throw new Error(`Instagram ${what} ${res.status}: ${e.message ?? JSON.stringify(json)} (code ${e.code}, subcode ${e.error_subcode})${hint}`);
   }
@@ -88,6 +90,24 @@ export async function postImage(igId: string, imageUrl: string, caption: string)
   }), 'image container');
   await waitReady(c.id, 2);
   return publish(igId, c.id);
+}
+
+/** Reel from a public video URL (fallback when the direct upload fails). */
+export async function postReelFromUrl(igId: string, videoUrl: string, caption: string) {
+  const c = await parse(await fetch(graph(`${igId}/media`), {
+    method: 'POST',
+    body: new URLSearchParams({ media_type: 'REELS', video_url: videoUrl, caption, share_to_feed: 'true', thumb_offset: '2500', access_token: token() }),
+  }), 'reel container (url)');
+  await waitReady(c.id, 8);
+  return publish(igId, c.id);
+}
+
+/** Comments on an Instagram post/reel. Needs instagram_manage_comments. */
+export async function addComment(mediaId: string, message: string): Promise<string> {
+  const json = await parse(await fetch(graph(`${mediaId}/comments`), {
+    method: 'POST', body: new URLSearchParams({ message, access_token: token() }),
+  }), 'comment');
+  return json.id;
 }
 
 export async function postReel(igId: string, mp4: Buffer, caption: string) {

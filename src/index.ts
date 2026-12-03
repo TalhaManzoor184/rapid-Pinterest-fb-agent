@@ -1,10 +1,10 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { config } from './config.js';
-import { buildIgCaption, buildMessage, generatePost, planContent, trackedUrl, type PostType } from './content.js';
+import { buildIgCaption, buildMessage, generatePost, linkComment, planContent, trackedUrl, type PostType } from './content.js';
 import { renderImage, renderPinImage } from './image.js';
 import { authorizeUrl, exchangeAuthCode, hasAppCredentials, pinterestConfigured, pinterestEnv, publishPin, redirectUri, type PinResult } from './pinterest.js';
 import { renderReel, renderReelStill } from './reel.js';
-import { lastPhotoId, postPhoto, postReel } from './facebook.js';
+import { addComment as fbComment, lastPhotoId, postPhoto, postReel, videoSourceUrl } from './facebook.js';
 import * as ig from './instagram.js';
 import { loadHistory, saveHistory, type HistoryEntry } from './history.js';
 
@@ -32,8 +32,31 @@ async function pinterestSetup(code: string) {
   annotate('notice', 'Pinterest connected', msg);
 }
 
+async function commentLatest() {
+  const h = (await loadHistory()).at(-1);
+  if (!h) return;
+  const link = (src: 'facebook' | 'instagram') => {
+    const u = new URL((h.pillar === 'seo-checker' || h.pillar === 'seo-blogs') ? 'https://rapidtagsai.com/wp-blog/traffic-checker/' : config.siteUrl);
+    u.searchParams.set('utm_source', src); u.searchParams.set('utm_medium', 'comment'); u.searchParams.set('utm_campaign', `autopost_${h.pillar}`);
+    return u.toString();
+  };
+  const out: string[] = [];
+  if (h.postId) {
+    try { await fbComment(h.postId, linkComment(link('facebook'), 'facebook')); out.push(`Facebook: comment added on ${h.url}`); }
+    catch (e) { out.push(`Facebook: ${(e as Error).message}`); }
+  }
+  if (h.instagram?.id) {
+    try { await ig.addComment(h.instagram.id, linkComment(link('instagram'), 'instagram')); out.push(`Instagram: comment added on ${h.instagram.url}`); }
+    catch (e) { out.push(`Instagram: ${(e as Error).message}`); }
+  } else out.push('Instagram: latest post has no Instagram media');
+  console.log(out.join('\n'));
+  annotate('notice', 'Link comment test', out.join('\n'));
+}
+
 async function main() {
   const date = new Date().toISOString().slice(0, 10);
+  // COMMENT_LATEST=true: only add link comments to the most recent post (testing permissions)
+  if (process.env.COMMENT_LATEST === 'true') return commentLatest();
   const authCode = process.env.PINTEREST_AUTH_CODE?.trim();
   if (authCode) return pinterestSetup(authCode);
   // PLATFORMS=all (default) | facebook | pinterest | instagram  (single-platform runs other than facebook are tests and don't touch history)
@@ -138,7 +161,13 @@ async function main() {
     try {
       const caption = buildIgCaption(post);
       igPost = type === 'reel'
-        ? await ig.postReel(igAcct.id, media, caption)
+        ? await ig.postReel(igAcct.id, media, caption).catch(async err => {
+            // Direct upload sometimes fails on Instagram's side: retry from the Facebook reel's public MP4
+            const src = toFacebook && postId ? await videoSourceUrl(postId) : undefined;
+            if (!src) throw err;
+            console.warn(`Instagram direct upload failed (${(err as Error).message}); retrying from the Facebook reel URL`);
+            return ig.postReelFromUrl(igAcct!.id, src, caption);
+          })
         : await ig.postImage(igAcct.id, toFacebook && lastPhotoId ? await ig.fbPhotoUrl(lastPhotoId) : await ig.unpublishedPhotoUrl(media), caption);
       console.log(`Posted ${type} to Instagram: ${igPost.url}`);
       annotate('notice', 'Published to Instagram', igPost.url);
@@ -149,6 +178,20 @@ async function main() {
     }
   }
 
+  // First comment with the website link (never fails the run)
+  const commentErrors: string[] = [];
+  if (process.env.LINK_COMMENT !== 'false') {
+    if (toFacebook && postId) {
+      try { await fbComment(postId, linkComment(trackedUrl(post, date, type, 'facebook', 'comment'), 'facebook')); console.log('Facebook link comment added'); }
+      catch (e) { commentErrors.push((e as Error).message); }
+    }
+    if (igPost) {
+      try { await ig.addComment(igPost.id, linkComment(trackedUrl(post, date, type, 'instagram', 'comment'), 'instagram')); console.log('Instagram link comment added'); }
+      catch (e) { commentErrors.push((e as Error).message); }
+    }
+    if (commentErrors.length) annotate('warning', 'Link comment failed (posts are unaffected)', commentErrors.join('\n'));
+  }
+
   if (!toFacebook) return; // test runs don't change rotation/history
   history.push({
     date, type, platform: 'facebook', pillar: plan.category.id, format: plan.format.id,
@@ -157,6 +200,7 @@ async function main() {
     ...(pin ? { pinterest: { id: pin.id, url: pin.url, kind: pin.kind, env: pin.env } } : {}),
     ...(pinError ? { pinterestError: pinError.slice(0, 300) } : {}),
     ...(igPost ? { instagram: igPost } : {}),
+    ...(commentErrors.length ? { commentError: commentErrors.join(' | ').slice(0, 300) } : {}),
     ...(wantInstagram && igError ? { instagramError: igError.slice(0, 300) } : {}),
   });
   await saveHistory(history);

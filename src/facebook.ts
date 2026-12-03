@@ -8,7 +8,9 @@ async function parse(res: Response, what: string): Promise<any> {
   try { json = JSON.parse(text); } catch { json = { raw: text.slice(0, 500) }; }
   if (!res.ok || json.error) {
     const e = json.error ?? {};
-    throw new Error(`Facebook ${what} ${res.status}: ${e.message ?? JSON.stringify(json)} (code ${e.code}, subcode ${e.error_subcode})`);
+    const hint = what === 'comment' && (e.code === 10 || e.code === 200 || /permission/i.test(e.message ?? ''))
+      ? ' — the Page token needs pages_manage_engagement (regenerate it with that permission)' : '';
+    throw new Error(`Facebook ${what} ${res.status}: ${e.message ?? JSON.stringify(json)} (code ${e.code}, subcode ${e.error_subcode})${hint}`);
   }
   return json;
 }
@@ -78,4 +80,21 @@ export async function postReel(mp4: Buffer, description: string): Promise<string
   }
   console.warn(`Reel ${videoId} still processing after 4 min; Facebook will publish it when ready.`);
   return videoId;
+}
+
+/** Comments on a Page post or reel as the Page. Needs pages_manage_engagement. */
+export async function addComment(objectId: string, message: string): Promise<string> {
+  const json = await parse(await fetch(graph(`${objectId}/comments`), {
+    method: 'POST',
+    body: new URLSearchParams({ message, access_token: required('FB_PAGE_ACCESS_TOKEN') }),
+  }), 'comment');
+  return json.id;
+}
+
+/** Public MP4 URL of a published Page video/reel (used as an Instagram fallback). */
+export async function videoSourceUrl(videoId: string): Promise<string | undefined> {
+  try {
+    const json = await parse(await fetch(`${graph(videoId)}?fields=source&access_token=${encodeURIComponent(required('FB_PAGE_ACCESS_TOKEN'))}`), 'video source');
+    return json.source;
+  } catch { return undefined; }
 }

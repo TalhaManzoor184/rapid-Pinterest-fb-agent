@@ -18,6 +18,7 @@ export interface HistoryEntry {
   pinterestError?: string;
   instagram?: { id: string; url: string };
   instagramError?: string;
+  commentError?: string;
 }
 
 export async function loadHistory(): Promise<HistoryEntry[]> {

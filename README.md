@@ -98,6 +98,13 @@ Uses the Instagram professional account linked to the Facebook Page, with the sa
 - Test: **Run workflow** → `platforms = instagram`, dry run shows the linked account; with dry run off it posts to Instagram only (history untouched).
 - `INSTAGRAM_ENABLED=false` (repo Variable) turns it off; `IG_USER_ID` pins the account id.
 
+## Website link in the first comment
+
+After posting, the Page adds a first comment with the website link (UTM `utm_medium=comment`) on Facebook and Instagram.
+Pinterest has no comment API; the Pin's own destination link already opens the site.
+Needs `pages_manage_engagement` (Facebook) and `instagram_manage_comments` (Instagram) on the Page token; failures are warnings only.
+Test on the latest post: **Run workflow** → tick `comment_latest`. Turn off with repo Variable `LINK_COMMENT=false`.
+
 ## Customise
 
 - Categories, calendar, formats, CTAs, voice and rules: `src/guide.ts`.

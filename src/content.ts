@@ -190,10 +190,10 @@ export async function generatePost(plan: Plan, type: PostType, history: HistoryE
 }
 
 /** Final Facebook message: caption + tracked link + hashtags. */
-export function trackedUrl(post: Post, date: string, type: PostType, source: 'facebook' | 'pinterest'): string {
+export function trackedUrl(post: Post, date: string, type: PostType, source: 'facebook' | 'pinterest' | 'instagram', medium = 'social'): string {
   const url = new URL(post.link || config.siteUrl);
   url.searchParams.set('utm_source', source);
-  url.searchParams.set('utm_medium', 'social');
+  url.searchParams.set('utm_medium', medium);
   url.searchParams.set('utm_campaign', `autopost_${post.pillar}`);
   url.searchParams.set('utm_content', `${type}_${post.format}_${date}`);
   return url.toString();
@@ -226,3 +226,10 @@ const MOCK = {
   pinDescription: 'Learn why a short set of specific hashtags works better than 30 generic ones on Instagram Reels. Use one broad tag plus a few niche tags that describe your content, and skip engagement-bait tags. Try the free tools at RapidTagsAI.com. #InstagramTips #HashtagStrategy',
   imagePrompt: 'Minimal 3D illustration of a smartphone with floating hashtag symbols, purple and blue gradient, soft lighting',
 };
+
+/** First comment with the website link (Facebook / Instagram). */
+export function linkComment(url: string, source: 'facebook' | 'instagram'): string {
+  return source === 'instagram'
+    ? `🔗 Free tool: ${url.replace(/^https?:\/\//, '').split('?')[0]}\n(Tap the link in our bio to open it)`
+    : `🔗 Try it free: ${url}`;
+}

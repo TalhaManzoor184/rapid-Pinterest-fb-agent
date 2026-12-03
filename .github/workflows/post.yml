@@ -25,6 +25,10 @@ on:
         type: choice
         options: [all, facebook, pinterest, instagram]
         default: all
+      comment_latest:
+        description: 'Only add the website-link comment to the latest Facebook/Instagram post (test)'
+        type: boolean
+        default: false
       pinterest_code:
         description: 'One-time Pinterest setup: paste the code (or full URL) after clicking Allow'
         type: string
@@ -81,6 +85,8 @@ jobs:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
           IG_USER_ID: ${{ vars.IG_USER_ID }}
+          COMMENT_LATEST: ${{ inputs.comment_latest }}
+          LINK_COMMENT: ${{ vars.LINK_COMMENT }}
           INSTAGRAM_ENABLED: ${{ vars.INSTAGRAM_ENABLED }}
 
       - name: Upload preview
