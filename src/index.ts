@@ -33,22 +33,25 @@ async function pinterestSetup(code: string) {
 }
 
 async function commentLatest() {
-  const h = (await loadHistory()).at(-1);
+  const all = await loadHistory();
+  const h = all.at(-1);
   if (!h) return;
+  const only = (process.env.PLATFORMS || 'all').toLowerCase();
+  const igEntry = [...all].reverse().find(e => e.instagram?.id);
   const link = (src: 'facebook' | 'instagram') => {
     const u = new URL((h.pillar === 'seo-checker' || h.pillar === 'seo-blogs') ? 'https://rapidtagsai.com/wp-blog/traffic-checker/' : config.siteUrl);
     u.searchParams.set('utm_source', src); u.searchParams.set('utm_medium', 'comment'); u.searchParams.set('utm_campaign', `autopost_${h.pillar}`);
     return u.toString();
   };
   const out: string[] = [];
-  if (h.postId) {
+  if (h.postId && only !== 'instagram') {
     try { await fbComment(h.postId, linkComment(link('facebook'), 'facebook')); out.push(`Facebook: comment added on ${h.url}`); }
     catch (e) { out.push(`Facebook: ${(e as Error).message}`); }
   }
-  if (h.instagram?.id) {
-    try { await ig.addComment(h.instagram.id, linkComment(link('instagram'), 'instagram')); out.push(`Instagram: comment added on ${h.instagram.url}`); }
+  if (only !== 'facebook' && igEntry?.instagram) {
+    try { await ig.addComment(igEntry.instagram.id, linkComment(link('instagram'), 'instagram')); out.push(`Instagram: comment added on ${igEntry.instagram.url}`); }
     catch (e) { out.push(`Instagram: ${(e as Error).message}`); }
-  } else out.push('Instagram: latest post has no Instagram media');
+  } else if (only !== 'facebook') out.push('Instagram: no Instagram post found');
   console.log(out.join('\n'));
   annotate('notice', 'Link comment test', out.join('\n'));
 }
