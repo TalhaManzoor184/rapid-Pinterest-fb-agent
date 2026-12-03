@@ -696,5 +696,23 @@
       "id": "17888765955510937",
       "url": "https://www.instagram.com/p/DgcpFJljRSN/"
     }
+  },
+  {
+    "date": "2026-12-03",
+    "type": "reel",
+    "platform": "facebook",
+    "pillar": "video-ideas",
+    "format": "step-by-step",
+    "topic": "A 3-step tutorial for faceless channels to plan educational documentary content",
+    "headline": "Stuck For Faceless Ideas?",
+    "postId": "1138008045654359",
+    "url": "https://www.facebook.com/reel/1138008045654359",
+    "pinterest": {
+      "id": "1115977982704425094",
+      "url": "https://www.pinterest.com/pin/1115977982704425094/",
+      "kind": "video",
+      "env": "production"
+    },
+    "instagramError": "Instagram reel upload 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
   }
 ]
