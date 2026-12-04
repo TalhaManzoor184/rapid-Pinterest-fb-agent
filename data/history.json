@@ -714,5 +714,32 @@
       "env": "production"
     },
     "instagramError": "Instagram reel upload 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+  },
+  {
+    "date": "2026-12-04",
+    "type": "photo",
+    "platform": "facebook",
+    "pillar": "seo-blogs",
+    "format": "myth-vs-fact",
+    "topic": "Debunking keyword density myths in affiliate gear reviews versus search intent and structural clarity",
+    "headline": "Myth: Keyword Density Drives Rankings",
+    "postId": "651441308365152_1746019184203484",
+    "url": "https://www.facebook.com/651441308365152_1746019184203484",
+    "keywords": [
+      "free domain authority checker",
+      "free backlinks checker",
+      "backlinks checker"
+    ],
+    "pinterest": {
+      "id": "1115977982704519423",
+      "url": "https://www.pinterest.com/pin/1115977982704519423/",
+      "kind": "image",
+      "env": "production"
+    },
+    "instagram": {
+      "id": "17917216224588656",
+      "url": "https://www.instagram.com/p/DgizvFPj8t3/"
+    },
+    "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
   }
 ]
