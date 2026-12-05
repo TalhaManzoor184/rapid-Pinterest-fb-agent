@@ -741,5 +741,32 @@
       "url": "https://www.instagram.com/p/DgizvFPj8t3/"
     },
     "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
+  },
+  {
+    "date": "2026-12-05",
+    "type": "reel",
+    "platform": "facebook",
+    "pillar": "seo-checker",
+    "format": "question-challenge",
+    "topic": "Creator challenge testing website SEO score out of 100 and prioritizing fixes",
+    "headline": "Can Your Site Score Above 70 in SEO?",
+    "postId": "999593716108031",
+    "url": "https://www.facebook.com/reel/999593716108031",
+    "keywords": [
+      "seo rank checker free",
+      "free seo rank checker",
+      "seo keyword checker"
+    ],
+    "pinterest": {
+      "id": "1115977982704601402",
+      "url": "https://www.pinterest.com/pin/1115977982704601402/",
+      "kind": "video",
+      "env": "production"
+    },
+    "instagram": {
+      "id": "17935434207167022",
+      "url": "https://www.instagram.com/reel/DglW_0ovGiP/"
+    },
+    "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
   }
 ]
