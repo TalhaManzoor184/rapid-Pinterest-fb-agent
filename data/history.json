@@ -768,5 +768,27 @@
       "url": "https://www.instagram.com/reel/DglW_0ovGiP/"
     },
     "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
+  },
+  {
+    "date": "2026-12-06",
+    "type": "photo",
+    "platform": "facebook",
+    "pillar": "instagram-tags",
+    "format": "mistakes",
+    "topic": "3 common Instagram hashtag mistakes made by coffee shops and cafes, with actionable fixes",
+    "headline": "3 Cafe Hashtag Mistakes to Avoid",
+    "postId": "651441308365152_1748539617284774",
+    "url": "https://www.facebook.com/651441308365152_1748539617284774",
+    "pinterest": {
+      "id": "1115977982704680254",
+      "url": "https://www.pinterest.com/pin/1115977982704680254/",
+      "kind": "image",
+      "env": "production"
+    },
+    "instagram": {
+      "id": "18203995072389961",
+      "url": "https://www.instagram.com/p/Dgn7sE7Dlny/"
+    },
+    "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
   }
 ]
