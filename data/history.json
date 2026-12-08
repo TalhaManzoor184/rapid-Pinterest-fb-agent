@@ -790,5 +790,27 @@
       "url": "https://www.instagram.com/p/Dgn7sE7Dlny/"
     },
     "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
+  },
+  {
+    "date": "2026-12-08",
+    "type": "reel",
+    "platform": "facebook",
+    "pillar": "tiktok-tags",
+    "format": "educational-tip",
+    "topic": "Matching specific baking recipe video elements to niche TikTok hashtags for accurate algorithm categorization",
+    "headline": "Stop Using Generic Baking Hashtags",
+    "postId": "1153821400624706",
+    "url": "https://www.facebook.com/reel/1153821400624706",
+    "pinterest": {
+      "id": "1115977982704772732",
+      "url": "https://www.pinterest.com/pin/1115977982704772732/",
+      "kind": "video",
+      "env": "production"
+    },
+    "instagram": {
+      "id": "18133893421840437",
+      "url": "https://www.instagram.com/reel/DgrKxYwB1t5/"
+    },
+    "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
   }
 ]
