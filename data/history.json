@@ -834,5 +834,27 @@
       "url": "https://www.instagram.com/p/DgtZiBbiWqc/"
     },
     "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
+  },
+  {
+    "date": "2026-12-10",
+    "type": "reel",
+    "platform": "facebook",
+    "pillar": "video-ideas",
+    "format": "tool-demo",
+    "topic": "Step-by-step walkthrough generating short-form video concepts for indoor gardening creators using AI Video Ideas",
+    "headline": "Need fresh short-form video ideas fast?",
+    "postId": "1491954322876854",
+    "url": "https://www.facebook.com/reel/1491954322876854",
+    "pinterest": {
+      "id": "1115977982704926504",
+      "url": "https://www.pinterest.com/pin/1115977982704926504/",
+      "kind": "video",
+      "env": "production"
+    },
+    "instagram": {
+      "id": "18173744347414263",
+      "url": "https://www.instagram.com/reel/DgwdYTKA2Cd/"
+    },
+    "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
   }
 ]
