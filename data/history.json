@@ -878,5 +878,27 @@
       "url": "https://www.instagram.com/p/DgzOo77Ddgt/"
     },
     "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
+  },
+  {
+    "date": "2026-12-12",
+    "type": "reel",
+    "platform": "facebook",
+    "pillar": "trending-ideas",
+    "format": "soft-promo",
+    "topic": "The 'Good, Better, Best' evergreen comparison framework for short-form video retention",
+    "headline": "Use the 'Good, Better, Best' Format",
+    "postId": "1478250027823213",
+    "url": "https://www.facebook.com/reel/1478250027823213",
+    "pinterest": {
+      "id": "1115977982705078846",
+      "url": "https://www.pinterest.com/pin/1115977982705078846/",
+      "kind": "video",
+      "env": "production"
+    },
+    "instagram": {
+      "id": "17921586951283317",
+      "url": "https://www.instagram.com/reel/Dg10B5hhF7g/"
+    },
+    "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
   }
 ]
