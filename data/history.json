@@ -900,5 +900,32 @@
       "url": "https://www.instagram.com/reel/Dg10B5hhF7g/"
     },
     "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
+  },
+  {
+    "date": "2026-12-13",
+    "type": "photo",
+    "platform": "facebook",
+    "pillar": "seo-checker",
+    "format": "step-by-step",
+    "topic": "3-step tutorial to identify estimated striking-distance keywords and optimize existing content for quick visibility gains",
+    "headline": "3 Steps to Unlock Existing Keywords",
+    "postId": "651441308365152_1756459246492811",
+    "url": "https://www.facebook.com/651441308365152_1756459246492811",
+    "keywords": [
+      "free online seo checker",
+      "free website seo checker",
+      "website seo checker free"
+    ],
+    "pinterest": {
+      "id": "1115977982705155718",
+      "url": "https://www.pinterest.com/pin/1115977982705155718/",
+      "kind": "image",
+      "env": "production"
+    },
+    "instagram": {
+      "id": "17942672310122047",
+      "url": "https://www.instagram.com/p/Dg4MY1Ijorm/"
+    },
+    "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
   }
 ]
