@@ -927,5 +927,27 @@
       "url": "https://www.instagram.com/p/Dg4MY1Ijorm/"
     },
     "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
+  },
+  {
+    "date": "2026-12-15",
+    "type": "reel",
+    "platform": "facebook",
+    "pillar": "tiktok-tags",
+    "format": "myth-vs-fact",
+    "topic": "Debunking broad hashtag usage for pet care and dog training creators on TikTok search",
+    "headline": "Dog Creators: Stop Using Broad TikTok Tags",
+    "postId": "1634319594574436",
+    "url": "https://www.facebook.com/reel/1634319594574436",
+    "pinterest": {
+      "id": "1115977982705329534",
+      "url": "https://www.pinterest.com/pin/1115977982705329534/",
+      "kind": "video",
+      "env": "production"
+    },
+    "instagram": {
+      "id": "18000958803100829",
+      "url": "https://www.instagram.com/reel/Dg-A0lMgxJ9/"
+    },
+    "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
   }
 ]
