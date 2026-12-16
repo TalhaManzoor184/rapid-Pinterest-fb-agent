@@ -949,5 +949,27 @@
       "url": "https://www.instagram.com/reel/Dg-A0lMgxJ9/"
     },
     "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
+  },
+  {
+    "date": "2026-12-16",
+    "type": "photo",
+    "platform": "facebook",
+    "pillar": "youtube-tags",
+    "format": "question-challenge",
+    "topic": "A 2-minute metadata challenge for gaming YouTubers to test if video tags cover search intent",
+    "headline": "2-Minute Gaming Tag Challenge",
+    "postId": "651441308365152_1760152282790174",
+    "url": "https://www.facebook.com/651441308365152_1760152282790174",
+    "pinterest": {
+      "id": "1115977982705396811",
+      "url": "https://www.pinterest.com/pin/1115977982705396811/",
+      "kind": "image",
+      "env": "production"
+    },
+    "instagram": {
+      "id": "18123550076161102",
+      "url": "https://www.instagram.com/p/DhAEdmcjVvG/"
+    },
+    "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
   }
 ]
