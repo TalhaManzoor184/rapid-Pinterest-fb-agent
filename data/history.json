@@ -971,5 +971,27 @@
       "url": "https://www.instagram.com/p/DhAEdmcjVvG/"
     },
     "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
+  },
+  {
+    "date": "2026-12-16",
+    "type": "reel",
+    "platform": "facebook",
+    "pillar": "video-ideas",
+    "format": "mistakes",
+    "topic": "3 video ideation mistakes beginner creators make when brainstorming content and how to fix them",
+    "headline": "Stuck on Video Ideas? Avoid These 3 Mistakes",
+    "postId": "1186271313951057",
+    "url": "https://www.facebook.com/reel/1186271313951057",
+    "pinterest": {
+      "id": "1115977982705449220",
+      "url": "https://www.pinterest.com/pin/1115977982705449220/",
+      "kind": "image",
+      "env": "production"
+    },
+    "instagram": {
+      "id": "18158614627539889",
+      "url": "https://www.instagram.com/reel/DhBuPaYymPg/"
+    },
+    "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
   }
 ]
