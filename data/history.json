@@ -993,5 +993,27 @@
       "url": "https://www.instagram.com/reel/DhBuPaYymPg/"
     },
     "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
+  },
+  {
+    "date": "2026-12-17",
+    "type": "photo",
+    "platform": "facebook",
+    "pillar": "seo-titles",
+    "format": "educational-tip",
+    "topic": "The 'Result + Constraint' SEO title formula for DIY and tutorial creators",
+    "headline": "The 'Result + Constraint' Title Formula",
+    "postId": "651441308365152_1762047389267330",
+    "url": "https://www.facebook.com/651441308365152_1762047389267330",
+    "pinterest": {
+      "id": "1115977982705512539",
+      "url": "https://www.pinterest.com/pin/1115977982705512539/",
+      "kind": "image",
+      "env": "production"
+    },
+    "instagram": {
+      "id": "17972788257240692",
+      "url": "https://www.instagram.com/p/DhD_BcTFRXq/"
+    },
+    "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
   }
 ]
