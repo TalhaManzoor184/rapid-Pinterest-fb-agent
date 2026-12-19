@@ -1015,5 +1015,32 @@
       "url": "https://www.instagram.com/p/DhD_BcTFRXq/"
     },
     "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
+  },
+  {
+    "date": "2026-12-19",
+    "type": "reel",
+    "platform": "facebook",
+    "pillar": "seo-checker",
+    "format": "before-after",
+    "topic": "Before-and-after meta description makeover flagged during a website SEO check",
+    "headline": "Is your meta description killing clicks?",
+    "postId": "1489518463313640",
+    "url": "https://www.facebook.com/reel/1489518463313640",
+    "keywords": [
+      "online seo checker",
+      "seo checker online free",
+      "on page seo checker free"
+    ],
+    "pinterest": {
+      "id": "1115977982705670925",
+      "url": "https://www.pinterest.com/pin/1115977982705670925/",
+      "kind": "video",
+      "env": "production"
+    },
+    "instagram": {
+      "id": "18123182635785105",
+      "url": "https://www.instagram.com/reel/DhJEZclxrJ1/"
+    },
+    "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
   }
 ]
