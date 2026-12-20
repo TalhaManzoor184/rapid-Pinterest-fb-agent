@@ -1042,5 +1042,27 @@
       "url": "https://www.instagram.com/reel/DhJEZclxrJ1/"
     },
     "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
+  },
+  {
+    "date": "2026-12-20",
+    "type": "photo",
+    "platform": "facebook",
+    "pillar": "instagram-tags",
+    "format": "tool-demo",
+    "topic": "Walkthrough showing vintage furniture restorers how to generate specific Instagram tags using AI",
+    "headline": "Target Niche Instagram Tags in Seconds",
+    "postId": "651441308365152_1765531302252272",
+    "url": "https://www.facebook.com/651441308365152_1765531302252272",
+    "pinterest": {
+      "id": "1115977982705750195",
+      "url": "https://www.pinterest.com/pin/1115977982705750195/",
+      "kind": "image",
+      "env": "production"
+    },
+    "instagram": {
+      "id": "18115920575293177",
+      "url": "https://www.instagram.com/p/DhLquaZCcy4/"
+    },
+    "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
   }
 ]
