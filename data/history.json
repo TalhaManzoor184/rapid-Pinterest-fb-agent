@@ -1064,5 +1064,27 @@
       "url": "https://www.instagram.com/p/DhLquaZCcy4/"
     },
     "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
+  },
+  {
+    "date": "2026-12-21",
+    "type": "reel",
+    "platform": "facebook",
+    "pillar": "tiktok-tags",
+    "format": "checklist",
+    "topic": "3-step TikTok hashtag checklist for skincare creators to categorize routines by ingredient, concern, and step",
+    "headline": "Skincare Creators: Quick Tag Checklist",
+    "postId": "1836263127639780",
+    "url": "https://www.facebook.com/reel/1836263127639780",
+    "pinterest": {
+      "id": "1115977982705835705",
+      "url": "https://www.pinterest.com/pin/1115977982705835705/",
+      "kind": "video",
+      "env": "production"
+    },
+    "instagram": {
+      "id": "18106669508420887",
+      "url": "https://www.instagram.com/reel/DhOlnWOi_qj/"
+    },
+    "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
   }
 ]
