@@ -1086,5 +1086,27 @@
       "url": "https://www.instagram.com/reel/DhOlnWOi_qj/"
     },
     "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
+  },
+  {
+    "date": "2026-12-22",
+    "type": "photo",
+    "platform": "facebook",
+    "pillar": "youtube-tags",
+    "format": "soft-promo",
+    "topic": "Using YouTube tags strategically to cover alternate search names, typos, and secondary context without titles cluttering",
+    "headline": "Smart YouTube Tag Strategy",
+    "postId": "651441308365152_1768134031991999",
+    "url": "https://www.facebook.com/651441308365152_1768134031991999",
+    "pinterest": {
+      "id": "1115977982705907786",
+      "url": "https://www.pinterest.com/pin/1115977982705907786/",
+      "kind": "image",
+      "env": "production"
+    },
+    "instagram": {
+      "id": "18193679650419657",
+      "url": "https://www.instagram.com/p/DhQ-fCbD8vn/"
+    },
+    "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
   }
 ]
