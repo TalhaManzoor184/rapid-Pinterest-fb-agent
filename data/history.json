@@ -1108,5 +1108,27 @@
       "url": "https://www.instagram.com/p/DhQ-fCbD8vn/"
     },
     "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
+  },
+  {
+    "date": "2026-12-23",
+    "type": "reel",
+    "platform": "facebook",
+    "pillar": "video-ideas",
+    "format": "step-by-step",
+    "topic": "3-step tutorial showing service businesses how to turn client inquiries into educational video concepts",
+    "headline": "Turn 1 Client Question Into 3 Videos",
+    "postId": "1181903667540354",
+    "url": "https://www.facebook.com/reel/1181903667540354",
+    "pinterest": {
+      "id": "1115977982705992643",
+      "url": "https://www.pinterest.com/pin/1115977982705992643/",
+      "kind": "video",
+      "env": "production"
+    },
+    "instagram": {
+      "id": "18114691703309547",
+      "url": "https://www.instagram.com/reel/DhTigVfJFYe/"
+    },
+    "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
   }
 ]
