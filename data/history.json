@@ -1130,5 +1130,27 @@
       "url": "https://www.instagram.com/reel/DhTigVfJFYe/"
     },
     "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
+  },
+  {
+    "date": "2026-12-24",
+    "type": "photo",
+    "platform": "facebook",
+    "pillar": "youtube-descriptions",
+    "format": "myth-vs-fact",
+    "topic": "Debunking keyword dumping blocks in YouTube descriptions in favor of conversational search context",
+    "headline": "Myth: Keyword Lists Help Video SEO",
+    "postId": "651441308365152_1770745285064207",
+    "url": "https://www.facebook.com/651441308365152_1770745285064207",
+    "pinterest": {
+      "id": "1115977982706071521",
+      "url": "https://www.pinterest.com/pin/1115977982706071521/",
+      "kind": "image",
+      "env": "production"
+    },
+    "instagram": {
+      "id": "18119843309332050",
+      "url": "https://www.instagram.com/p/DhWGn1cCUUc/"
+    },
+    "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
   }
 ]
