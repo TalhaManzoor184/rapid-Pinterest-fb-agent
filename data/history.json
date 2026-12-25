@@ -1152,5 +1152,32 @@
       "url": "https://www.instagram.com/p/DhWGn1cCUUc/"
     },
     "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
+  },
+  {
+    "date": "2026-12-25",
+    "type": "reel",
+    "platform": "facebook",
+    "pillar": "seo-blogs",
+    "format": "question-challenge",
+    "topic": "3-point blog post refresh challenge to optimize search intent and structure",
+    "headline": "Can Your Post Pass This 3-Point Blog Test?",
+    "postId": "2007895930617002",
+    "url": "https://www.facebook.com/reel/2007895930617002",
+    "keywords": [
+      "check website traffic",
+      "website traffic checker",
+      "free website traffic checker"
+    ],
+    "pinterest": {
+      "id": "1115977982706146383",
+      "url": "https://www.pinterest.com/pin/1115977982706146383/",
+      "kind": "video",
+      "env": "production"
+    },
+    "instagram": {
+      "id": "18114737332942244",
+      "url": "https://www.instagram.com/reel/DhYr-mfhfjD/"
+    },
+    "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
   }
 ]
