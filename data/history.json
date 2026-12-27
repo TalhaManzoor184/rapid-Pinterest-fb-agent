@@ -1206,5 +1206,27 @@
       "url": "https://www.instagram.com/p/DhbIV2WD506/"
     },
     "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
+  },
+  {
+    "date": "2026-12-27",
+    "type": "reel",
+    "platform": "facebook",
+    "pillar": "instagram-tags",
+    "format": "educational-tip",
+    "topic": "The 3-tier contextual hashtag framework for fitness coaches on Instagram",
+    "headline": "Stop Using Massive Fitness Hashtags",
+    "postId": "1802746957461780",
+    "url": "https://www.facebook.com/reel/1802746957461780",
+    "pinterest": {
+      "id": "1115977982706306475",
+      "url": "https://www.pinterest.com/pin/1115977982706306475/",
+      "kind": "image",
+      "env": "production"
+    },
+    "instagram": {
+      "id": "18121478123181406",
+      "url": "https://www.instagram.com/reel/Dhdv5Vnx9Fp/"
+    },
+    "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
   }
 ]
