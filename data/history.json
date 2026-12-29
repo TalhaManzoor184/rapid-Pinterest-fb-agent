@@ -1228,5 +1228,27 @@
       "url": "https://www.instagram.com/reel/Dhdv5Vnx9Fp/"
     },
     "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
+  },
+  {
+    "date": "2026-12-29",
+    "type": "photo",
+    "platform": "facebook",
+    "pillar": "tiktok-tags",
+    "format": "before-after",
+    "topic": "Before-and-after TikTok hashtag overhaul for budget travel creators matching search intent",
+    "headline": "TikTok Tag Makeover: Travel Niche",
+    "postId": "651441308365152_1775584171246985",
+    "url": "https://www.facebook.com/651441308365152_1775584171246985",
+    "pinterest": {
+      "id": "1115977982706410665",
+      "url": "https://www.pinterest.com/pin/1115977982706410665/",
+      "kind": "image",
+      "env": "production"
+    },
+    "instagram": {
+      "id": "18112260017198109",
+      "url": "https://www.instagram.com/p/DhgxuEIlT33/"
+    },
+    "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
   }
 ]
