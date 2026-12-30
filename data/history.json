@@ -1272,5 +1272,27 @@
       "url": "https://www.instagram.com/reel/DhjGY-Ss4j4/"
     },
     "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "photo",
+    "platform": "facebook",
+    "pillar": "video-ideas",
+    "format": "checklist",
+    "topic": "A 3-part evergreen video idea checklist for tech YouTubers facing creative block",
+    "headline": "Tech Creator Video Idea Checklist",
+    "postId": "651441308365152_1777820034356732",
+    "url": "https://www.facebook.com/651441308365152_1777820034356732",
+    "pinterest": {
+      "id": "1115977982706572581",
+      "url": "https://www.pinterest.com/pin/1115977982706572581/",
+      "kind": "image",
+      "env": "production"
+    },
+    "instagram": {
+      "id": "18121415840112105",
+      "url": "https://www.instagram.com/p/Dhlo6dzDomk/"
+    },
+    "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
   }
 ]
