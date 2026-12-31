@@ -51,7 +51,7 @@ function anim(t: number, scene: { start: number; end: number }, delay = 0, last 
 
 function brandPill(size = 36) {
   return h('div', { display: 'flex', alignItems: 'center', gap: 14, padding: `${size * 0.44}px ${size * 0.9}px`, borderRadius: 999,
-    background: 'rgba(34,211,238,0.14)', border: `3px solid ${C.accent}`, fontSize: size, fontWeight: 800, color: C.accent },
+    background: 'rgba(255,255,255,0.18)', border: `3px solid ${C.accent}`, fontSize: size, fontWeight: 800, color: C.accent },
     [h('div', { display: 'flex' }, '#'), h('div', { display: 'flex' }, config.brandName)]);
 }
 
@@ -69,7 +69,7 @@ function tipScene(post: Post, t: number, sc: typeof SCENES[number], i: number): 
   const color = i % 2 ? C.accent2 : C.accent;
   const pop = easeBack((t - sc.start) / 0.6);
   const dots = [0, 1, 2].map(d => h('div', { display: 'flex', width: d === i ? 44 : 14, height: 14, borderRadius: 7,
-    background: d === i ? color : 'rgba(255,255,255,0.25)' }));
+    background: d === i ? color : 'rgba(255,255,255,0.35)' }));
   return [
     h('div', { display: 'flex', fontSize: 34, fontWeight: 600, color: C.muted, lineHeight: 1.3, ...anim(t, sc, 0) }, post.headline),
     h('div', { display: 'flex', alignItems: 'center', gap: 28, marginTop: 70, ...anim(t, sc, 0.05) }, [
@@ -118,14 +118,14 @@ function frame(post: Post, t: number): Node {
   }, [
     // Slowly drifting background shapes
     h('div', { position: 'absolute', top: 120 + Math.sin(t * 0.4) * 40, right: -140, display: 'flex', fontSize: 820, fontWeight: 800,
-      lineHeight: 1, color: 'rgba(167,139,250,0.07)', transform: `rotate(${-8 + t * 1.2}deg)` }, '#'),
+      lineHeight: 1, color: 'rgba(255,255,255,0.12)', transform: `rotate(${-8 + t * 1.2}deg)` }, '#'),
     h('div', { position: 'absolute', bottom: -300 + Math.cos(t * 0.35) * 50, left: -300 + t * 9, width: 900, height: 900,
       borderRadius: 450, display: 'flex',
-      backgroundImage: 'radial-gradient(circle, rgba(34,211,238,0.20) 0%, rgba(34,211,238,0) 70%)' }),
+      backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 70%)' }),
 
     // Story-style progress bar
     h('div', { position: 'absolute', top: 56, left: 90, width: W - 180, height: 8, borderRadius: 4, display: 'flex',
-      background: 'rgba(255,255,255,0.15)' }, [
+      background: 'rgba(255,255,255,0.30)' }, [
       h('div', { display: 'flex', width: (W - 180) * clamp01(t / REEL_SECONDS), height: 8, borderRadius: 4,
         backgroundImage: `linear-gradient(90deg, ${C.accent} 0%, ${C.accent2} 100%)` }),
     ]),

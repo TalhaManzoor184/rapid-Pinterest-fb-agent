@@ -11,8 +11,9 @@ const font = (w: number) => readFile(require.resolve(`@fontsource/inter/files/in
 const W = 1080;
 const H = 1080;
 export const C = {
-  bg1: '#0B1026', bg2: '#1E1B4B', accent: '#22D3EE', accent2: '#A78BFA',
-  text: '#FFFFFF', muted: '#C7D2FE', card: 'rgba(255,255,255,0.07)',
+  // Orange + white brand palette (Dec 2026)
+  bg1: '#E85500', bg2: '#FF8A1F', accent: '#FFFFFF', accent2: '#FFF1E3',
+  text: '#FFFFFF', muted: '#FFF0E2', card: 'rgba(255,255,255,0.16)',
 };
 
 export type Node = { type: string; props: Record<string, any> };
@@ -24,7 +25,7 @@ function layout(post: Post, bgDataUri?: string, W = 1080, H = 1080): Node {
   const domain = new URL(config.siteUrl).hostname;
   const bullets = post.bullets.map((b, i) =>
     h('div', { display: 'flex', alignItems: 'center', gap: 22, padding: '20px 26px', background: C.card,
-      borderRadius: 20, border: '1px solid rgba(255,255,255,0.10)' }, [
+      borderRadius: 20, border: '1px solid rgba(255,255,255,0.35)' }, [
       h('div', { display: 'flex', width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center',
         background: i % 2 ? C.accent2 : C.accent, color: C.bg1, fontSize: 24, fontWeight: 800, flexShrink: 0 }, String(i + 1)),
       h('div', { display: 'flex', flex: 1, fontSize: 31, fontWeight: 600, color: C.text, lineHeight: 1.25 }, b),
@@ -34,13 +35,13 @@ function layout(post: Post, bgDataUri?: string, W = 1080, H = 1080): Node {
     ? [
         h('img', { position: 'absolute', top: 0, left: 0, width: W, height: H, objectFit: 'cover' }, undefined, { src: bgDataUri, width: W, height: H }),
         h('div', { position: 'absolute', top: 0, left: 0, width: W, height: H, display: 'flex',
-          backgroundImage: 'linear-gradient(180deg, rgba(11,16,38,0.55) 0%, rgba(11,16,38,0.92) 55%, rgba(11,16,38,0.97) 100%)' }),
+          backgroundImage: 'linear-gradient(180deg, rgba(232,85,0,0.45) 0%, rgba(232,85,0,0.88) 55%, rgba(232,85,0,0.95) 100%)' }),
       ]
     : [
         h('div', { position: 'absolute', top: -120, right: -60, display: 'flex', fontSize: 560, fontWeight: 800,
-          color: 'rgba(167,139,250,0.07)', lineHeight: 1 }, '#'),
+          color: 'rgba(255,255,255,0.12)', lineHeight: 1 }, '#'),
         h('div', { position: 'absolute', bottom: -260, left: -200, width: 640, height: 640, borderRadius: 320, display: 'flex',
-          backgroundImage: 'radial-gradient(circle, rgba(34,211,238,0.22) 0%, rgba(34,211,238,0) 70%)' }),
+          backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 70%)' }),
       ];
 
   return h('div', {
@@ -52,7 +53,7 @@ function layout(post: Post, bgDataUri?: string, W = 1080, H = 1080): Node {
       // Brand pill
       h('div', { display: 'flex' }, [
         h('div', { display: 'flex', alignItems: 'center', gap: 12, padding: '12px 24px', borderRadius: 999,
-          background: 'rgba(34,211,238,0.14)', border: `2px solid ${C.accent}`, fontSize: 26, fontWeight: 800, color: C.accent },
+          background: 'rgba(255,255,255,0.18)', border: `2px solid ${C.accent}`, fontSize: 26, fontWeight: 800, color: C.accent },
           [h('div', { display: 'flex' }, '#'), h('div', { display: 'flex' }, config.brandName)]),
       ]),
       // Headline + subline
