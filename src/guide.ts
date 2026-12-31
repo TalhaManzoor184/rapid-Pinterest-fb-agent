@@ -19,6 +19,24 @@ export interface Category {
   keywordClusters?: string[][];
 }
 
+/** RapidTagsAI YouTube Money / Revenue Calculator (verified on the live page, Dec 2026). */
+export const YT_CALC_URL = 'https://rapidtagsai.com/wp-blog/youtube-money-calculator/';
+const YT_CALC_FACTS = `RapidTagsAI's free YouTube Channel Earnings Calculator (${YT_CALC_URL}), verified features:
+- Free tool. Inputs: Monthly Views; Content Niche (12 options: Finance & Banking, Tech & Software, Education, Health & Fitness, Travel & Lifestyle, Gaming, Entertainment, Music, Kids & Family, Food & Cooking, Sports, News & Politics); Audience Country (24 options incl. "Mixed / Global"); Channel Size (under 10K, 10K-100K, 100K+ subscribers).
+- Outputs: estimated Monthly earnings, Yearly earnings and "Your RPM".
+- For Shorts there is no separate input: the page suggests choosing a 25-35% ad impression rate plus your niche.
+Figures you MAY use (always framed as the calculator's average estimates, never as guarantees): creators get 55% of ad revenue on long videos; finance channels can earn 10-20x more than entertainment; US audiences can earn about 10x more than India or Pakistan; a good RPM is roughly $4-$10 for most niches and $15-$45 for finance; an RPM under $1 suggests targeting higher-value audiences or niches; Shorts RPM is far lower than long videos (roughly $0.03-$0.07 vs $2-$10 per 1,000 views).
+Honesty rules: say "estimate"/"estimated"; real earnings vary with ad engagement, seasonality and YouTube policies. Do NOT invent any other dollar amounts, CPM/RPM numbers, YouTube Partner Program thresholds or statistics. Never promise income. Do not mention affiliate tools.`;
+
+/** Search phrases people use for this tool (common search intent, not from a trends export). */
+const YT_CALC_KEYWORDS: string[][] = [
+  ['youtube money calculator', 'youtube revenue calculator', 'youtube earnings calculator'],
+  ['how much does youtube pay', 'how much money per 1000 views on youtube', 'youtube pay per view'],
+  ['youtube rpm calculator', 'youtube cpm vs rpm', 'good rpm on youtube'],
+  ['youtube shorts earnings calculator', 'how much do youtube shorts pay', 'shorts rpm'],
+  ['youtube income calculator', 'youtube channel earnings estimate', 'how much do youtubers make'],
+];
+
 /** RapidTagsAI SEO Checker / Website Traffic Checker (verified on the live page, Nov 2026). */
 export const SEO_CHECKER_URL = 'https://rapidtagsai.com/wp-blog/traffic-checker/';
 const SEO_CHECKER_FACTS = `RapidTagsAI's free SEO Checker / Website Traffic Checker (${SEO_CHECKER_URL}), verified features:
@@ -196,7 +214,39 @@ export const CATEGORIES: Category[] = [
     keywordClusters: SEO_CHECKER_KEYWORDS,
     rules: ['Teach the blogging tip first; mention the free SEO Checker only as the natural next step (audit the post\'s title, meta description and headings).', SEO_CHECKER_FACTS],
   },
+  {
+    id: 'youtube-revenue-calculator',
+    name: 'Free YouTube Revenue Calculator',
+    goal: 'Promote the free RapidTagsAI YouTube Money / Revenue Calculator by teaching one useful idea about how YouTube earnings work.',
+    audience: 'YouTubers and aspiring creators (long videos and Shorts), especially small channels curious what views are worth',
+    ideas: [
+      'RPM vs CPM explained simply, and why RPM is the number that matters to creators',
+      'Why the same views pay very differently by niche (finance vs gaming vs entertainment)',
+      'Why audience country changes earnings so much (US/UK vs India/Pakistan)',
+      'How much do YouTube Shorts pay compared with long videos',
+      'How many views does it take to earn $1,000 a month? It depends on niche and country',
+      'What counts as a good RPM and what to do if yours is below $1',
+      'Tool demo: estimate your monthly and yearly earnings in seconds (views, niche, country, channel size)',
+      'Why channel size changes your estimate (ad impression rate)',
+      'Myth vs fact: "1 million views = a fixed amount of money"',
+      'Mistakes that lower YouTube revenue (wrong niche signals, Shorts-only, ignoring audience location)',
+      'Seasonality: why ad rates rise and fall during the year',
+      'Before you choose a niche: compare estimated earnings first',
+      'Planning goals: turn a target income into a monthly views goal with the calculator',
+    ],
+    cta: 'Estimate your YouTube earnings free at RapidTagsAI.com.',
+    url: YT_CALC_URL,
+    keywordClusters: YT_CALC_KEYWORDS,
+    rules: [YT_CALC_FACTS],
+  },
 ];
+
+/**
+ * FOCUS MODE: when set, every post promotes this one category (overrides the weekly calendar).
+ * Set to '' (or repo Variable FOCUS_CATEGORY=off) to go back to the weekly rotation.
+ */
+export const FOCUS_CATEGORY = process.env.FOCUS_CATEGORY?.trim() === 'off' ? ''
+  : (process.env.FOCUS_CATEGORY?.trim() || 'youtube-revenue-calculator');
 
 /** Weekly calendar (0 = Sunday). Days with two categories rotate between them. */
 export const WEEKDAY_CATEGORIES: Record<number, string[]> = {

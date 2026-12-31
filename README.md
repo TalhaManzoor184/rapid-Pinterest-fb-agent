@@ -105,6 +105,11 @@ Pinterest has no comment API; the Pin's own destination link already opens the s
 Needs `pages_manage_engagement` (Facebook) and `instagram_manage_comments` (Instagram) on the Page token; failures are warnings only.
 Test on the latest post: **Run workflow** → tick `comment_latest`. Turn off with repo Variable `LINK_COMMENT=false`.
 
+## Focus mode (current: YouTube Revenue Calculator)
+
+Every post currently promotes the free YouTube Money / Revenue Calculator (https://rapidtagsai.com/wp-blog/youtube-money-calculator/) on Facebook, Instagram and Pinterest: content ideas rotate inside that topic, formats keep rotating, and the 30-day no-repeat rule still applies. Tool facts and allowed figures are in `src/guide.ts` (`YT_CALC_FACTS`).
+To return to the weekly calendar set repo Variable `FOCUS_CATEGORY=off`; to focus another category set it to that category id.
+
 ## Customise
 
 - Categories, calendar, formats, CTAs, voice and rules: `src/guide.ts`.

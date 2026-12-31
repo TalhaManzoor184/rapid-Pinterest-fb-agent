@@ -18,7 +18,7 @@ on:
       category:
         description: 'Override weekday category (blank = calendar)'
         type: choice
-        options: ['', instagram-tags, tiktok-tags, youtube-tags, video-ideas, youtube-descriptions, seo-titles, trending-ideas, seo-checker, seo-blogs]
+        options: ['', instagram-tags, tiktok-tags, youtube-tags, video-ideas, youtube-descriptions, seo-titles, trending-ideas, seo-checker, seo-blogs, youtube-revenue-calculator]
         default: ''
       platforms:
         description: 'Where to publish (pinterest/instagram = test that platform only, history untouched)'
@@ -64,6 +64,7 @@ jobs:
           POST_TYPE: ${{ inputs.post_type || vars.POST_TYPE || 'auto' }}
           MUSIC: ${{ vars.MUSIC || 'auto' }}
           CATEGORY: ${{ inputs.category }}
+          FOCUS_CATEGORY: ${{ vars.FOCUS_CATEGORY }}
           PLATFORMS: ${{ inputs.platforms || 'all' }}
           IMAGE_MODE: ${{ vars.IMAGE_MODE || 'template' }}
           POST_LANGUAGE: ${{ vars.POST_LANGUAGE || 'English' }}

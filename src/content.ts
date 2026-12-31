@@ -1,7 +1,7 @@
 import { config } from './config.js';
 import { complete, research, type Source } from './llm.js';
 import type { HistoryEntry } from './history.js';
-import { BRAND_RULES, CATEGORIES, FORMATS, WEEKDAY_CATEGORIES, pickById, type Category, type Format } from './guide.js';
+import { BRAND_RULES, CATEGORIES, FOCUS_CATEGORY, FORMATS, WEEKDAY_CATEGORIES, pickById, type Category, type Format } from './guide.js';
 
 export type PostType = 'photo' | 'reel';
 
@@ -49,7 +49,8 @@ const leastRecent = <T extends { id: string }>(items: T[], used: Map<string, num
 /** Category from the weekly calendar (CATEGORY env overrides), format = least recently used. */
 export function planContent(history: HistoryEntry[], now = new Date()): Plan {
   const forced = process.env.CATEGORY?.trim();
-  const ids = forced && CATEGORIES.some(c => c.id === forced) ? [forced] : WEEKDAY_CATEGORIES[localDay(now)];
+  const valid = (id?: string) => Boolean(id && CATEGORIES.some(c => c.id === id));
+  const ids = valid(forced) ? [forced!] : valid(FOCUS_CATEGORY) ? [FOCUS_CATEGORY] : WEEKDAY_CATEGORIES[localDay(now)];
   const category = leastRecent(ids.map(pickById), lastUsedIndex(history, h => h.pillar));
   let keywords: string[] | undefined;
   if (category.keywordClusters?.length) {
