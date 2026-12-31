@@ -1294,5 +1294,32 @@
       "url": "https://www.instagram.com/p/Dhlo6dzDomk/"
     },
     "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
+  },
+  {
+    "date": "2026-12-31",
+    "type": "reel",
+    "platform": "facebook",
+    "pillar": "youtube-revenue-calculator",
+    "format": "soft-promo",
+    "topic": "Why YouTube views pay vastly different estimated amounts depending on content niche and audience geography",
+    "headline": "Why 100K Views Don't Pay the Same",
+    "postId": "1845443350068605",
+    "url": "https://www.facebook.com/reel/1845443350068605",
+    "keywords": [
+      "youtube channel earnings estimate",
+      "youtube income calculator",
+      "how much do youtubers make"
+    ],
+    "pinterest": {
+      "id": "1115977982706657549",
+      "url": "https://www.pinterest.com/pin/1115977982706657549/",
+      "kind": "video",
+      "env": "production"
+    },
+    "instagram": {
+      "id": "18111040175449165",
+      "url": "https://www.instagram.com/reel/DhoNH3_iaxy/"
+    },
+    "commentError": "Instagram comment 400: (#10) Application does not have permission for this action (code 10, subcode undefined) — the Page token needs instagram_manage_comments (regenerate it with that permission)"
   }
 ]
